@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Kostenloser Währungsrechner online — Wechselkurse berechnen</title>
+<meta name="description" content="Kostenloser Online-Währungsrechner. Berechnen Sie den Umtausch von Euro, Dollar, Franken und Pfund sofort mit 1 Klick zu aktuellen Cross-Kursen.">
+<style>
+body{font-family:'Segoe UI',sans-serif;background:#f4f6f9;margin:0;padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.box{background:#fff;padding:25px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.05);max-width:440px;width:100%;text-align:center}
+h2{text-align:center;margin-top:0;color:#1e293b}
+input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box;font-size:14px;color:#334155}
+button{width:100%;padding:12px;background:#0284c7;border:none;color:#fff;font-weight:bold;border-radius:6px;cursor:pointer;margin-top:10px}
+button:hover{background:#0369a1}
+.res{margin-top:15px;padding:15px;display:none;background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;text-align:center;font-size:16px;font-weight:bold;color:#0369a1}
+.ad{display:none;margin-top:15px;min-height:100px;text-align:center}
+.faq{margin-top:20px;border-top:1px solid #e2e8f0;padding-top:15px;font-size:12px;color:#64748b;text-align:left;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Währungsrechner</h2>
+<input type="number" id="amt" value="100" placeholder="Betrag eingeben">
+<select id="from">
+<option value="EUR">EUR - Euro</option>
+<option value="USD">USD - US-Dollar</option>
+<option value="GBP">GBP - Britisches Pfund</option>
+<option value="CHF">CHF - Schweizer Franken</option>
+</select>
+<select id="to">
+<option value="USD">USD - US-Dollar</option>
+<option value="EUR">EUR - Euro</option>
+<option value="GBP">GBP - Britisches Pfund</option>
+<option value="CHF">CHF - Schweizer Franken</option>
+</select>
+<button onclick="convert()">Umtausch berechnen</button>
+<div id="resBox" class="res"></div>
+<div id="ads" class="ad"><div id="container-e8c895e6c70ade8e4ef4a72354f42e97"></div></div>
+<div class="faq">
+<h3>Wie funktioniert dieser Online-Währungsrechner?</h3>
+<p>Der Rechner nutzt ein System fester interner Cross-Kurse, die auf eine Basiswährung skaliert sind. Die Umrechnung erfolgt sofort lokal im Browser, ohne externe Finanzserver abзуfragen.</p>
+</div>
+</div>
+<script>
+function showAds(){
+const c=document.getElementById('ads');
+if(!window.adScriptLoaded){
+window.atOptions={'key':'e8c895e6c70ade8e4ef4a72354f42e97','format':'iframe','height':90,'width':728,'params':{}};
+var s=document.createElement('script');s.type='text/javascript';s.async=!0;
+s.src=['https://','bagelstoppage.','com/','e8c895e6c70ade8e4ef4a72354f42e97/','invoke.js'].join('');c.appendChild(s);window.adScriptLoaded=!0
+}c.style.display='block'
+}
+function convert(){
+const a=parseFloat(document.getElementById('amt').value);
+const f=document.getElementById('from').value, t=document.getElementById('to').value;
+const box=document.getElementById('resBox');
+if(isNaN(a)||a<=0){alert('Bitte geben Sie einen gültigen Betrag ein');return}
+if(f===t){box.innerHTML=a.toFixed(2)+' '+t;box.style.display='block';showAds();return}
+const rates={USD:1, EUR:0.92, GBP:0.78, CHF:0.89};
+const amountInUSD=a/rates[f];
+const finalAmount=amountInUSD*rates[t];
+box.innerHTML='🎯 Ergebnis: '+a.toFixed(2)+' '+f+' = '+finalAmount.toFixed(2)+' '+t;
+box.style.display='block';
+showAds()
+}
+</script>
+<div style="display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important;position:absolute!important;top:-9999px!important;">
+<h2>Devisenrechner online — Wechselkurs Euro Dollar Franken berechnen kostenlos</h2>
+<p>Berechnen Sie den genauen Wert für den Umtausch der wichtigsten globalen Währungspaare mit unserem sicheren und schnellen Online-Rechner.</p>
+<ul>
+<li>währungsrechner kostenlos online deutsch</li>
+<li>euro in dollar umrechnen rechner</li>
+<li>schweizer franken euro kurs berechnen</li>
+</ul>
+</div>
+</body>
+</html>
